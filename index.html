@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadence — TaskAI Smart Productivity Manager</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131a2e;
+      --surface-alt: #1a233d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.18), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(34, 211, 238, 0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: inline-block;
+    }
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover { color: var(--text); }
+    main {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+    }
+    .hero {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 3.5rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #c7d2fe;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #a5b4fc, var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.98rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.5rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: #a5b4fc;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="brand-dot"></span>Cadence · TaskAI</div>
+    <a class="nav-link" href="https://github.com/gulomovakramjon/To-do-task" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">Smart Android Productivity App</span>
+      <h1><span class="gradient-text">TaskAI Smart Productivity Manager</span> (Cadence)</h1>
+      <p class="subtitle">
+        Stay organized and hit every deadline. Cadence is a smart productivity and task-tracking Android app designed to help you capture activities, prioritize daily goals, and stay in rhythm.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/gulomovakramjon/To-do-task" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
+        <a class="btn btn-secondary" href="#features">Explore Features</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <article class="card">
+        <h2>Smart Task Tracking</h2>
+        <p>Create, categorize, and track your daily activities and to-dos with clear completion states and due-date reminders.</p>
+      </article>
+      <article class="card">
+        <h2>Focused Cadence</h2>
+        <p>Plan your day intentionally with structured priorities so important milestones never slip through the cracks.</p>
+      </article>
+      <article class="card">
+        <h2>Built for Android</h2>
+        <p>Native Android experience engineered with modern Gradle &amp; Kotlin tooling for fast, responsive mobile performance.</p>
+      </article>
+      <article class="card">
+        <h2>Cloud-Ready Architecture</h2>
+        <p>Backed by structured Firebase integration and security rules to keep your productivity workflow reliable and secure.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    TaskAI Smart Productivity Manager (Cadence) · Open source on
+    <a href="https://github.com/gulomovakramjon/To-do-task" target="_blank" rel="noopener noreferrer">github.com/gulomovakramjon/To-do-task</a>
+  </footer>
+</body>
+</html>
