@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-taskaism-550062fc-7bc1-4e40-8e81-f170895989a7</string>
+    <string name="recaptcha_site_key" translatable="false">6LfYv0QuAAAAAEunJtV2-cQ6AdR7UJlPL-AxKsZG</string>
+</resources>

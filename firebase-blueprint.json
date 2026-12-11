@@ -1,0 +1,238 @@
+{
+  "entities": {
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "A user's daily task with deadline, AI prioritization metadata, and completion tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short task title (1 to 140 characters)"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional detailed task description (up to 1000 characters)"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["WORK", "PERSONAL", "HEALTH", "LEARNING", "ERRANDS"],
+          "description": "Task life area category"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+          "description": "Priority level, updatable by user or AI prioritization"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the task is completed"
+        },
+        "dueAtMillis": {
+          "type": "integer",
+          "description": "Deadline timestamp in epoch milliseconds, or 0 if no deadline"
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "description": "Estimated duration in minutes (5 to 480)"
+        },
+        "aiScore": {
+          "type": "integer",
+          "description": "AI-computed urgency and impact score (0 to 100)"
+        },
+        "aiReason": {
+          "type": "string",
+          "description": "Short AI rationale explaining the priority score (up to 240 characters)"
+        },
+        "aiSuggestedLeadMinutes": {
+          "type": "integer",
+          "description": "Smart notification lead time in minutes before deadline (0 to 1440)"
+        },
+        "reminderEnabled": {
+          "type": "boolean",
+          "description": "Whether smart deadline notifications are enabled for this task"
+        },
+        "completedAtMillis": {
+          "type": "integer",
+          "description": "Epoch milliseconds when completed, or 0 if incomplete"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last modified"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "notes",
+        "category",
+        "priority",
+        "completed",
+        "dueAtMillis",
+        "estimatedMinutes",
+        "aiScore",
+        "aiReason",
+        "aiSuggestedLeadMinutes",
+        "reminderEnabled",
+        "completedAtMillis",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeeklyReport": {
+      "title": "WeeklyReport",
+      "description": "AI-generated weekly productivity summary and coaching insights.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid"
+        },
+        "weekLabel": {
+          "type": "string",
+          "description": "Human-readable week range label"
+        },
+        "productivityScore": {
+          "type": "integer",
+          "description": "Overall weekly productivity score (0 to 100)"
+        },
+        "completedCount": {
+          "type": "integer",
+          "description": "Number of tasks completed during the week"
+        },
+        "totalCount": {
+          "type": "integer",
+          "description": "Total tasks tracked during the week"
+        },
+        "urgentOnTimeCount": {
+          "type": "integer",
+          "description": "Urgent tasks completed on or before deadline"
+        },
+        "headline": {
+          "type": "string",
+          "description": "Concise AI headline summarizing weekly performance"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Detailed AI narrative assessment of weekly rhythm"
+        },
+        "strengths": {
+          "type": "array",
+          "description": "Up to 6 observed productivity strengths"
+        },
+        "recommendations": {
+          "type": "array",
+          "description": "Up to 6 actionable improvements for next week"
+        },
+        "nextWeekFocus": {
+          "type": "string",
+          "description": "Single high-leverage theme for next week"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when generated"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated"
+        }
+      },
+      "required": [
+        "userId",
+        "weekLabel",
+        "productivityScore",
+        "completedCount",
+        "totalCount",
+        "urgentOnTimeCount",
+        "headline",
+        "summary",
+        "strengths",
+        "recommendations",
+        "nextWeekFocus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AlertPreferences": {
+      "title": "AlertPreferences",
+      "description": "User-synced smart deadline notification preferences across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid"
+        },
+        "smartAlertsEnabled": {
+          "type": "boolean",
+          "description": "Master toggle for smart deadline alerts"
+        },
+        "urgentLeadMinutes": {
+          "type": "integer",
+          "description": "Default lead time in minutes for critical deadlines"
+        },
+        "highLeadMinutes": {
+          "type": "integer",
+          "description": "Default lead time in minutes for high priority deadlines"
+        },
+        "quietHoursStart": {
+          "type": "integer",
+          "description": "Quiet hours start hour (0 to 23)"
+        },
+        "quietHoursEnd": {
+          "type": "integer",
+          "description": "Quiet hours end hour (0 to 23)"
+        },
+        "autoAiPrioritize": {
+          "type": "boolean",
+          "description": "Automatically suggest AI priority when creating tasks"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "smartAlertsEnabled",
+        "urgentLeadMinutes",
+        "highLeadMinutes",
+        "quietHoursStart",
+        "quietHoursEnd",
+        "autoAiPrioritize",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "Per-user synced tasks subcollection"
+    },
+    "/users/{userId}/weekly_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/WeeklyReport" },
+      "description": "Per-user AI weekly productivity reports subcollection"
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/AlertPreferences" },
+      "description": "Per-user smart notification and AI preferences subcollection"
+    }
+  }
+}

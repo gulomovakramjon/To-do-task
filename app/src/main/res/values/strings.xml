@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Cadence</string>
+    <string name="app_tagline">AI-prioritized tasks, smart deadline alerts &amp; cross-device sync</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_in_subtitle">Sync your daily tasks, AI priorities, and weekly reports seamlessly across phone, tablet, and desktop.</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_ai_focus">AI Focus</string>
+    <string name="nav_report">Weekly</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="add_task">Add task</string>
+    <string name="edit_task">Edit task</string>
+    <string name="save_task">Save task</string>
+    <string name="delete_task">Delete task</string>
+    <string name="ai_prioritize_action">AI Prioritize</string>
+    <string name="generate_weekly_report">Generate AI Weekly Report</string>
+    <string name="notification_channel_urgent_name">Urgent Deadline Alerts</string>
+    <string name="notification_channel_urgent_desc">Smart reminders before urgent and high-priority task deadlines</string>
+    <string name="widget_description">Track your top AI-prioritized tasks and deadlines right from your home screen</string>
+    <string name="widget_title">Cadence Focus</string>
+    <string name="widget_empty">All caught up! Tap + to add a task.</string>
+    <string name="widget_open_app">Open Cadence</string>
+</resources>
